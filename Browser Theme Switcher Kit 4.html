@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Theme Switcher Kit - Professional Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #ffffff;
+            --secondary-bg: #f8f9fa;
+            --tertiary-bg: #e9ecef;
+            --primary-text: #212529;
+            --secondary-text: #6c757d;
+            --accent-color: #0d6efd;
+            --accent-hover: #0b5ed7;
+            --border-color: #dee2e6;
+            --shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            --shadow-lg: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            --border-radius: 0.375rem;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            color: var(--primary-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), #20c997);
+            border-radius: 2px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-color), #20c997);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .preview-section {
+            background: var(--primary-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .browser-mockup {
+            position: relative;
+        }
+
+        .browser-header {
+            background: var(--tertiary-bg);
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .browser-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .control-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .control-btn.close { background: #ff5f57; }
+        .control-btn.minimize { background: #ffbd2e; }
+        .control-btn.maximize { background: #28ca42; }
+
+        .address-bar {
+            flex: 1;
+            margin-left: 1rem;
+            background: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+        }
+
+        .browser-content {
+            padding: 2rem;
+            min-height: 500px;
+            background: var(--primary-bg);
+        }
+
+        .demo-website {
+            max-width: 100%;
+        }
+
+        .demo-nav {
+            background: var(--secondary-bg);
+            padding: 1rem 0;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .demo-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .demo-nav a {
+            color: var(--primary-text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .demo-nav a:hover, .demo-nav a.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .demo-hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, var(--secondary-bg), var(--tertiary-bg));
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .demo-hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-text);
+        }
+
+        .demo-hero p {
+            font-size: 1.1rem;
+            color: var(--secondary-text);
+            margin-bottom: 2rem;
+        }
+
+        .demo-btn {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .demo-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .demo-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .demo-card {
+            background: var(--secondary-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .demo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .demo-card h3 {
+            color: var(--primary-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-card p {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+        }
+
+        .control-panel {
+            background: var(--primary-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .panel-header {
+            background: var(--secondary-bg);
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .panel-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-text);
+        }
+
+        .panel-header p {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+        }
+
+        .panel-content {
+            padding: 1.5rem;
+        }
+
+        .theme-section {
+            margin-bottom: 2rem;
+        }
+
+        .theme-section h4 {
+            color: var(--primary-text);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-section h4::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .preset-themes {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .theme-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--secondary-bg);
+        }
+
+        .theme-option:hover {
+            border-color: var(--accent-color);
+            transform: translateX(4px);
+        }
+
+        .theme-option.active {
+            border-color: var(--accent-color);
+            background: rgba(13, 110, 253, 0.1);
+        }
+
+        .theme-preview {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .color-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        .theme-name {
+            font-weight: 500;
+            color: var(--primary-text);
+        }
+
+        .custom-controls {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .color-group {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .color-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary-text);
+        }
+
+        .color-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .color-input-wrapper:focus-within {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+        }
+
+        .color-input {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+        }
+
+        .color-value {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--primary-text);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .color-value:focus {
+            outline: none;
+        }
+
+        .export-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .export-options {
+            display: grid;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .export-format {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .export-format input[type="radio"] {
+            accent-color: var(--accent-color);
+        }
+
+        .export-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-color), #20c997);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .export-btn:active {
+            transform: translateY(0);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--primary-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-color), #20c997);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h4 {
+            color: var(--primary-text);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .control-panel {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .demo-nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .demo-hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .theme-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-text);
+        }
+    </style>
+</head>
+<body class="theme-transition">
+    <div class="container">
+        <header class="header fade-in">
+            <h1>Browser Theme Switcher Kit</h1>
+            <p>Professional-grade theme customization with live preview, custom color palettes, and seamless export functionality.</p>
+        </header>
+
+        <div class="main-grid">
+            <div class="preview-section fade-in">
+                <div class="browser-mockup">
+                    <div class="browser-header">
+                        <div class="browser-controls">
+                            <div class="control-btn close"></div>
+                            <div class="control-btn minimize"></div>
+                            <div class="control-btn maximize"></div>
+                        </div>
+                        <input type="text" class="address-bar" value="https://example-website.com" readonly>
+                    </div>
+                    <div class="browser-content">
+                        <div class="demo-website">
+                            <nav class="demo-nav">
+                                <ul>
+                                    <li><a href="#" class="active">Home</a></li>
+                                    <li><a href="#">About</a></li>
+                                    <li><a href="#">Services</a></li>
+                                    <li><a href="#">Portfolio</a></li>
+                                    <li><a href="#">Contact</a></li>
+                                </ul>
+                            </nav>
+                            
+                            <div class="demo-hero">
+                                <h2>Welcome to Our Website</h2>
+                                <p>Experience the power of dynamic theming with our professional browser theme switcher.</p>
+                                <button class="demo-btn">Get Started</button>
+                            </div>
+                            
+                            <div class="demo-cards">
+                                <div class="demo-card">
+                                    <h3>Feature One</h3>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum.</p>
+                                </div>
+                                <div class="demo-card">
+                                    <h3>Feature Two</h3>
+                                    <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                                </div>
+                                <div class="demo-card">
+                                    <h3>Feature Three</h3>
+                                    <p>Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-panel fade-in">
+                <div class="panel-header">
+                    <h3>Theme Controller</h3>
+                    <p>Customize and preview themes in real-time</p>
+                </div>
+                <div class="panel-content">
+                    <div class="theme-section">
+                        <h4>Preset Themes</h4>
+                        <div class="preset-themes">
+                            <div class="theme-option active" data-theme="light">
+                                <div class="theme-preview">
+                                    <div class="color-dot" style="background: #ffffff;"></div>
+                                    <div class="color-dot" style="background: #f8f9fa;"></div>
+                                    <div class="color-dot" style="background: #0d6efd;"></div>
+                                </div>
+                                <span class="theme-name">Light Mode</span>
+                            </div>
+                            <div class="theme-option" data-theme="dark">
+                                <div class="theme-preview">
+                                    <div class="color-dot" style="background: #212529;"></div>
+                                    <div class="color-dot" style="background: #343a40;"></div>
+                                    <div class="color-dot" style="background: #0d6efd;"></div>
+                                </div>
+                                <span class="theme-name">Dark Mode</span>
+                            </div>
+                            <div class="theme-option" data-theme="blue">
+                                <div class="theme-preview">
+                                    <div class="color-dot" style="background: #f0f8ff;"></div>
+                                    <div class="color-dot" style="background: #e3f2fd;"></div>
+                                    <div class="color-dot" style="background: #1976d2;"></div>
+                                </div>
+                                <span class="theme-name">Ocean Blue</span>
+                            </div>
+                            <div class="theme-option" data-theme="forest">
+                                <div class="theme-preview">
+                                    <div class="color-dot" style="background: #f1f8e9;"></div>
+                                    <div class="color-dot" style="background: #e8f5e8;"></div>
+                                    <div class="color-dot" style="background: #2e7d32;"></div>
+                                </div>
+                                <span class="theme-name">Forest Green</span>
+                            </div>
+                            <div class="theme-option" data-theme="sunset">
+                                <div class="theme-preview">
+                                    <div class="color-dot" style="background: #fff8e1;"></div>
+                                    <div class="color-dot" style="background: #ffe0b2;"></div>
+                                    <div class="color-dot" style="background: #f57c00;"></div>
+                                </div>
+                                <span class="theme-name">Sunset Orange</span>
+                            </div>
+                            <div class="theme-option" data-theme="purple">
+                                <div class="theme-preview">
+                                    <div class="color-dot" style="background: #f3e5f5;"></div>
+                                    <div class="color-dot" style="background: #e1bee7;"></div>
+                                    <div class="color-dot" style="background: #7b1fa2;"></div>
+                                </div>
+                                <span class="theme-name">Royal Purple</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme-section">
+                        <h4>Custom Colors</h4>
+                        <div class="custom-controls">
+                            <div class="color-group">
+                                <label>Primary Background</label>
+                                <div class="color-input-wrapper">
+                                    <input type="color" class="color-input" id="primary-bg" value="#ffffff">
+                                    <input type="text" class="color-value" id="primary-bg-value" value="#ffffff">
+                                </div>
+                            </div>
+                            <div class="color-group">
+                                <label>Secondary Background</label>
+                                <div class="color-input-wrapper">
+                                    <input type="color" class="color-input" id="secondary-bg" value="#f8f9fa">
+                                    <input type="text" class="color-value" id="secondary-bg-value" value="#f8f9fa">
+                                </div>
+                            </div>
+                            <div class="color-group">
+                                <label>Primary Text</label>
+                                <div class="color-input-wrapper">
+                                    <input type="color" class="color-input" id="primary-text" value="#212529">
+                                    <input type="text" class="color-value" id="primary-text-value" value="#212529">
+                                </div>
+                            </div>
+                            <div class="color-group">
+                                <label>Accent Color</label>
+                                <div class="color-input-wrapper">
+                                    <input type="color" class="color-input" id="accent-color" value="#0d6efd">
+                                    <input type="text" class="color-value" id="accent-color-value" value="#0d6efd">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="export-section">
+                        <h4>Export Theme</h4>
+                        <div class="export-options">
+                            <div class="export-format">
+                                <input type="radio" id="css-format" name="format" value="css" checked>
+                                <label for="css-format">CSS Variables</label>
+                            </div>
+                            <div class="export-format">
+                                <input type="radio" id="json-format" name="format" value="json">
+                                <label for="json-format">JSON Theme</label>
+                            </div>
+                            <div class="export-format">
+                                <input type="radio" id="scss-format" name="format" value="scss">
+                                <label for="scss-format">SCSS Variables</label>
+                            </div>
+                        </div>
+                        <button class="export-btn" onclick="exportTheme()">
+                            📦 Export Theme Package
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-grid fade-in">
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h4>Live Preview</h4>
+                <p>See your theme changes instantly with real-time preview functionality and smooth transitions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h4>Performance Optimized</h4>
+                <p>Built with modern CSS techniques and optimized JavaScript for lightning-fast theme switching.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h4>Responsive Design</h4>
+                <p>Fully responsive interface that works seamlessly across all devices and screen sizes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h4>Developer Friendly</h4>
+                <p>Export themes in multiple formats including CSS, JSON, and SCSS for easy integration.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme definitions
+        const themes = {
+            light: {
+                '--primary-bg': '#ffffff',
+                '--secondary-bg': '#f8f9fa',
+                '--tertiary-bg': '#e9ecef',
+                '--primary-text': '#212529',
+                '--secondary-text': '#6c757d',
+                '--accent-color': '#0d6efd',
+                '--accent-hover': '#0b5ed7',
+                '--border-color': '#dee2e6'
+            },
+            dark: {
+                '--primary-bg': '#212529',
+                '--secondary-bg': '#343a40',
+                '--tertiary-bg': '#495057',
+                '--primary-text': '#f8f9fa',
+                '--secondary-text': '#adb5bd',
+                '--accent-color': '#0d6efd',
+                '--accent-hover': '#0b5ed7',
+                '--border-color': '#495057'
+            },
+            blue: {
+                '--primary-bg': '#f0f8ff',
+                '--secondary-bg': '#e3f2fd',
+                '--tertiary-bg': '#bbdefb',
+                '--primary-text': '#0d47a1',
+                '--secondary-text': '#1565c0',
+                '--accent-color': '#1976d2',
+                '--accent-hover': '#1565c0',
+                '--border-color': '#90caf9'
+            },
+            forest: {
+                '--primary-bg': '#f1f8e9',
+                '--secondary-bg': '#e8f5e8',
+                '--tertiary-bg': '#c8e6c9',
+                '--primary-text': '#1b5e20',
+                '--secondary-text': '#2e7d32',
+                '--accent-color': '#388e3c',
+                '--accent-hover': '#2e7d32',
+                '--border-color': '#a5d6a7'
+            },
+            sunset: {
+                '--primary-bg': '#fff8e1',
+                '--secondary-bg': '#ffe0b2',
+                '--tertiary-bg': '#ffcc02',
+                '--primary-text': '#e65100',
+                '--secondary-text': '#f57c00',
+                '--accent-color': '#ff9800',
+                '--accent-hover': '#f57c00',
+                '--border-color': '#ffb74d'
+            },
+            purple: {
+                '--primary-bg': '#f3e5f5',
+                '--secondary-bg': '#e1bee7',
+                '--tertiary-bg': '#ce93d8',
+                '--primary-text': '#4a148c',
+                '--secondary-text': '#7b1fa2',
+                '--accent-color': '#9c27b0',
+                '--accent-hover': '#7b1fa2',
+                '--border-color': '#ba68c8'
+            }
+        };
+
+        let currentTheme = 'light';
+        let customTheme = { ...themes.light };
+
+        // Initialize the theme switcher
+        function init() {
+            setupThemeOptions();
+            setupColorInputs();
+            setupAnimations();
+        }
+
+        // Setup theme option click handlers
+        function setupThemeOptions() {
+            const themeOptions = document.querySelectorAll('.theme-option');
+            
+            themeOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const themeName = option.dataset.theme;
+                    switchTheme(themeName);
+                    
+                    // Update active state
+                    themeOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                });
+            });
+        }
+
+        // Setup color input handlers
+        function setupColorInputs() {
+            const colorInputs = document.querySelectorAll('.color-input');
+            const colorValues = document.querySelectorAll('.color-value');
+
+            colorInputs.forEach((input, index) => {
+                const valueInput = colorValues[index];
+                const property = input.id;
+
+                // Sync color picker with text input
+                input.addEventListener('input', (e) => {
+                    const color = e.target.value;
+                    valueInput.value = color;
+                    updateCustomProperty(property, color);
+                });
+
+                // Sync text input with color picker
+                valueInput.addEventListener('input', (e) => {
+                    const color = e.target.value;
+                    if (isValidColor(color)) {
+                        input.value = color;
+                        updateCustomProperty(property, color);
+                    }
+                });
+            });
+        }
+
+        // Validate color format
+        function isValidColor(color) {
+            const colorRegex = /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/;
+            return colorRegex.test(color);
+        }
+
+        // Update CSS custom property
+        function updateCustomProperty(property, value) {
+            const cssProperty = '--' + property.replace(/-/g, '-');
+            document.documentElement.style.setProperty(cssProperty, value);
+            
+            // Update custom theme object
+            customTheme[cssProperty] = value;
+            
+            // Calculate hover color for accent
+            if (cssProperty === '--accent-color') {
+                const hoverColor = adjustColor(value, -10);
+                document.documentElement.style.setProperty('--accent-hover', hoverColor);
+                customTheme['--accent-hover'] = hoverColor;
+            }
+        }
+
+        // Switch to predefined theme
+        function switchTheme(themeName) {
+            if (!themes[themeName]) return;
+            
+            currentTheme = themeName;
+            const theme = themes[themeName];
+            
+            // Apply theme properties
+            Object.entries(theme).forEach(([property, value]) => {
+                document.documentElement.style.setProperty(property, value);
+            });
+            
+            // Update color inputs to match theme
+            updateColorInputs(theme);
+            
+            // Update custom theme object
+            customTheme = { ...theme };
+            
+            // Add transition class for smooth change
+            document.body.classList.add('theme-transition');
+        }
+
+        // Update color input values
+        function updateColorInputs(theme) {
+            const colorInputs = {
+                'primary-bg': theme['--primary-bg'],
+                'secondary-bg': theme['--secondary-bg'],
+                'primary-text': theme['--primary-text'],
+                'accent-color': theme['--accent-color']
+            };
+
+            Object.entries(colorInputs).forEach(([id, color]) => {
+                const colorInput = document.getElementById(id);
+                const valueInput = document.getElementById(id + '-value');
+                
+                if (colorInput && valueInput) {
+                    colorInput.value = color;
+                    valueInput.value = color;
+                }
+            });
+        }
+
+        // Adjust color brightness
+        function adjustColor(hex, percent) {
+            const num = parseInt(hex.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255))
+                .toString(16).slice(1);
+        }
+
+        // Setup animations
+        function setupAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.feature-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Export theme functionality
+        function exportTheme() {
+            const format = document.querySelector('input[name="format"]:checked').value;
+            const themeName = `custom-theme-${Date.now()}`;
+            
+            let content = '';
+            let filename = '';
+            let mimeType = '';
+
+            switch (format) {
+                case 'css':
+                    content = generateCSSTheme(customTheme, themeName);
+                    filename = `${themeName}.css`;
+                    mimeType = 'text/css';
+                    break;
+                case 'json':
+                    content = generateJSONTheme(customTheme, themeName);
+                    filename = `${themeName}.json`;
+                    mimeType = 'application/json';
+                    break;
+                case 'scss':
+                    content = generateSCSSTheme(customTheme, themeName);
+                    filename = `${themeName}.scss`;
+                    mimeType = 'text/scss';
+                    break;
+            }
+
+            // Create and download file
+            downloadFile(content, filename, mimeType);
+            
+            // Show success notification
+            showNotification('Theme exported successfully!', 'success');
+        }
+
+        // Generate CSS theme
+        function generateCSSTheme(theme, name) {
+            const timestamp = new Date().toISOString();
+            let css = `/*
+ * ${name}
+ * Generated by Browser Theme Switcher Kit
+ * Created: ${timestamp}
+ * 
+ * Usage: Include this CSS file and add the class '${name}' to your body element
+ */
+
+.${name} {
+`;
+            
+            Object.entries(theme).forEach(([property, value]) => {
+                css += `    ${property}: ${value};\n`;
+            });
+            
+            css += `}
+
+/* Optional: Set as default theme */
+:root {
+`;
+            
+            Object.entries(theme).forEach(([property, value]) => {
+                css += `    ${property}: ${value};\n`;
+            });
+            
+            css += `}
+
+/* Enhanced styles for better integration */
+.${name} * {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.${name} button {
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
+    border: 1px solid var(--accent-color);
+}
+
+.${name} button:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.${name} input, .${name} textarea, .${name} select {
+    background-color: var(--secondary-bg);
+    color: var(--primary-text);
+    border: 1px solid var(--border-color);
+}
+
+.${name} input:focus, .${name} textarea:focus, .${name} select:focus {
+    border-color: var(--accent-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}`;
+            
+            return css;
+        }
+
+        // Generate JSON theme
+        function generateJSONTheme(theme, name) {
+            const themeData = {
+                name: name,
+                version: "1.0.0",
+                description: "Custom theme generated by Browser Theme Switcher Kit",
+                author: "Theme Generator",
+                created: new Date().toISOString(),
+                type: "browser-theme",
+                colors: {},
+                metadata: {
+                    generator: "Browser Theme Switcher Kit",
+                    format_version: "1.0"
+                }
+            };
+
+            // Convert CSS variables to readable names
+            const colorMapping = {
+                '--primary-bg': 'primaryBackground',
+                '--secondary-bg': 'secondaryBackground',
+                '--tertiary-bg': 'tertiaryBackground',
+                '--primary-text': 'primaryText',
+                '--secondary-text': 'secondaryText',
+                '--accent-color': 'accentColor',
+                '--accent-hover': 'accentHover',
+                '--border-color': 'borderColor'
+            };
+
+            Object.entries(theme).forEach(([cssVar, value]) => {
+                const colorName = colorMapping[cssVar] || cssVar.replace('--', '').replace(/-/g, '');
+                themeData.colors[colorName] = value;
+            });
+
+            return JSON.stringify(themeData, null, 2);
+        }
+
+        // Generate SCSS theme
+        function generateSCSSTheme(theme, name) {
+            const timestamp = new Date().toISOString();
+            let scss = `//
+// ${name}
+// Generated by Browser Theme Switcher Kit
+// Created: ${timestamp}
+//
+
+// Theme Variables
+`;
+            
+            Object.entries(theme).forEach(([property, value]) => {
+                const scssVar = property.replace('--', '').replace(/-/g, '_');
+                scss += `${scssVar}: ${value};\n`;
+            });
+            
+            scss += `
+// Theme Mixin
+@mixin ${name.replace(/-/g, '_')}_theme {
+`;
+            
+            Object.entries(theme).forEach(([property, value]) => {
+                scss += `    ${property}: ${value};\n`;
+            });
+            
+            scss += `}
+
+// Apply theme
+.${name} {
+    @include ${name.replace(/-/g, '_')}_theme;
+}
+
+// Component Mixins
+@mixin button_theme {
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
+    border: 1px solid var(--accent-color);
+    
+    &:hover {
+        background-color: var(--accent-hover);
+        border-color: var(--accent-hover);
+    }
+}
+
+@mixin input_theme {
+    background-color: var(--secondary-bg);
+    color: var(--primary-text);
+    border: 1px solid var(--border-color);
+    
+    &:focus {
+        border-color: var(--accent-color);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+    }
+}`;
+            
+            return scss;
+        }
+
+        // Download file
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            
+            link.href = url;
+            link.download = filename;
+            link.style.display = 'none';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            URL.revokeObjectURL(url);
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#28a745' : '#007bff'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 0.375rem;
+                box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+                z-index: 10000;
+                font-weight: 500;
+                transform: translateX(100%);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Remove after delay
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Keyboard shortcuts
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                // Ctrl/Cmd + E to export
+                if ((e.ctrlKey || e.metaKey) && e.key === 'e') {
+                    e.preventDefault();
+                    exportTheme();
+                }
+                
+                // Number keys for quick theme switching
+                if (e.key >= '1' && e.key <= '6') {
+                    const themeNames = ['light', 'dark', 'blue', 'forest', 'sunset', 'purple'];
+                    const themeIndex = parseInt(e.key) - 1;
+                    if (themeNames[themeIndex]) {
+                        const themeOption = document.querySelector(`[data-theme="${themeNames[themeIndex]}"]`);
+                        if (themeOption) {
+                            themeOption.click();
+                        }
+                    }
+                }
+            });
+        }
+
+        // Advanced color utilities
+        function hexToHsl(hex) {
+            const r = parseInt(hex.slice(1, 3), 16) / 255;
+            const g = parseInt(hex.slice(3, 5), 16) / 255;
+            const b = parseInt(hex.slice(5, 7), 16) / 255;
+
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+
+            return [h * 360, s * 100, l * 100];
+        }
+
+        function hslToHex(h, s, l) {
+            h /= 360;
+            s /= 100;
+            l /= 100;
+
+            const hue2rgb = (p, q, t) => {
+                if (t < 0) t += 1;
+                if (t > 1) t -= 1;
+                if (t < 1/6) return p + (q - p) * 6 * t;
+                if (t < 1/2) return q;
+                if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+                return p;
+            };
+
+            let r, g, b;
+
+            if (s === 0) {
+                r = g = b = l;
+            } else {
+                const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+                const p = 2 * l - q;
+                r = hue2rgb(p, q, h + 1/3);
+                g = hue2rgb(p, q, h);
+                b = hue2rgb(p, q, h - 1/3);
+            }
+
+            const toHex = (c) => {
+                const hex = Math.round(c * 255).toString(16);
+                return hex.length === 1 ? '0' + hex : hex;
+            };
+
+            return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+        }
+
+        // Theme analyzer
+        function analyzeTheme(theme) {
+            const analysis = {
+                contrast: {},
+                accessibility: {},
+                harmony: {}
+            };
+
+            // Calculate contrast ratios
+            const bgColor = theme['--primary-bg'];
+            const textColor = theme['--primary-text'];
+            
+            // This is a simplified contrast calculation
+            analysis.contrast.bgToText = calculateContrast(bgColor, textColor);
+            analysis.accessibility.wcagAA = analysis.contrast.bgToText >= 4.5;
+            analysis.accessibility.wcagAAA = analysis.contrast.bgToText >= 7;
+
+            return analysis;
+        }
+
+        function calculateContrast(color1, color2) {
+            // Simplified contrast calculation
+            const getLuminance = (hex) => {
+                const r = parseInt(hex.slice(1, 3), 16) / 255;
+                const g = parseInt(hex.slice(3, 5), 16) / 255;
+                const b = parseInt(hex.slice(5, 7), 16) / 255;
+                
+                const [rs, gs, bs] = [r, g, b].map(c => 
+                    c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
+                );
+                
+                return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+            };
+
+            const l1 = getLuminance(color1);
+            const l2 = getLuminance(color2);
+            const lighter = Math.max(l1, l2);
+            const darker = Math.min(l1, l2);
+            
+            return (lighter + 0.05) / (darker + 0.05);
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+            setupKeyboardShortcuts();
+            
+            // Add loading animation
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach((el, index) => {
+                    setTimeout(() => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 100);
+        });
+
+        // Handle responsive behavior
+        window.addEventListener('resize', () => {
+            // Add any responsive adjustments here
+            const isMobile = window.innerWidth < 768;
+            if (isMobile) {
+                document.body.classList.add('mobile-view');
+            } else {
+                document.body.classList.remove('mobile-view');
+            }
+        });
+    </script>
+</body>
+</html>
